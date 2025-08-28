@@ -1,0 +1,182 @@
+/* src/components/Header.css */
+:root {
+  --quantum-blue: #36a2eb;
+  --quantum-blue-glow: rgba(54, 162, 235, 0.4);
+  --quantum-pink: #ff6384;
+  --quantum-pink-glow: rgba(255, 99, 132, 0.4);
+  --nav-bg: #1a1a2e;
+  --nav-text: #e6e6e6;
+  --nav-hover: #ffffff;
+  --nav-active: #36a2eb;
+}
+
+/* Navbar styling */
+.navbar {
+  background: linear-gradient(90deg, rgba(26, 26, 46, 0.95) 0%, rgba(40, 40, 61, 0.95) 100%) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  padding: 0.8rem 1rem;
+  position: relative;
+  z-index: 1000;
+  margin-bottom: 0 !important;
+}
+
+/* Quantum circuit pattern in navbar */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(90deg, transparent 95%, rgba(54, 162, 235, 0.2) 95%),
+    linear-gradient(180deg, transparent 95%, rgba(255, 99, 132, 0.2) 95%);
+  background-size: 20px 20px;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+/* Brand styling */
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  position: relative;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+  transform: translateY(-2px);
+}
+
+/* Quantum text effect */
+.navbar-brand span.text-primary {
+  color: var(--quantum-blue) !important;
+  position: relative;
+  display: inline-block;
+}
+
+.navbar-brand span.text-primary::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--quantum-blue), var(--quantum-pink));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover span.text-primary::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Nav links styling */
+.navbar-dark .navbar-nav .nav-link {
+  color: var(--nav-text);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  margin: 0 0.2rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: var(--nav-hover);
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Active link styling */
+.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--nav-active);
+  font-weight: 600;
+  background-color: rgba(54, 162, 235, 0.1);
+}
+
+.navbar-dark .navbar-nav .nav-link.active::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--quantum-blue), var(--quantum-pink));
+  border-radius: 2px;
+}
+
+/* Quantum particle effect on hover */
+.navbar-dark .navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: var(--quantum-blue);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: all 0.5s ease;
+  box-shadow: 0 0 10px var(--quantum-blue-glow);
+  z-index: -1;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover::after {
+  transform: translate(-50%, -50%) scale(10);
+  opacity: 0.1;
+}
+
+/* Toggle button styling */
+.navbar-dark .navbar-toggler {
+  border: none;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.navbar-dark .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px var(--quantum-blue-glow);
+}
+
+.navbar-dark .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(54, 162, 235, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .navbar-collapse {
+    background-color: rgba(26, 26, 46, 0.98);
+    padding: 1rem;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  .navbar-dark .navbar-nav .nav-link {
+    margin: 0.3rem 0;
+  }
+  
+  .navbar-dark .navbar-nav .nav-link.active::before {
+    left: 0;
+    width: 4px;
+    height: 80%;
+    top: 10%;
+    background: linear-gradient(180deg, var(--quantum-blue), var(--quantum-pink));
+  }
+}
+
+/* Animation for navbar on scroll */
+@keyframes navbarShrink {
+  from { padding: 1rem; }
+  to { padding: 0.5rem; }
+}
+
+.navbar.scrolled {
+  animation: navbarShrink 0.3s forwards;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}

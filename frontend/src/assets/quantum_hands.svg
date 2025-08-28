@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
+  <!-- Hands -->
+  <g id="hands">
+    <path d="M300,400 C250,350 200,380 180,420 C160,460 170,500 200,520 C230,540 280,530 320,500 C360,470 380,430 400,400" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="8" stroke-linecap="round" />
+    <path d="M500,400 C550,350 600,380 620,420 C640,460 630,500 600,520 C570,540 520,530 480,500 C440,470 420,430 400,400" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  <!-- Atom/Quantum Visualization -->
+  <g id="atom">
+    <!-- Center glow -->
+    <circle cx="400" cy="300" r="30" fill="rgba(100,200,255,0.9)">
+      <animate attributeName="r" values="30;35;30" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite" />
+    </circle>
+    
+    <!-- Electron orbits -->
+    <ellipse cx="400" cy="300" rx="120" ry="80" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" transform="rotate(0,400,300)">
+      <animateTransform attributeName="transform" type="rotate" from="0 400 300" to="360 400 300" dur="8s" repeatCount="indefinite" />
+    </ellipse>
+    
+    <ellipse cx="400" cy="300" rx="100" ry="140" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" transform="rotate(60,400,300)">
+      <animateTransform attributeName="transform" type="rotate" from="60 400 300" to="420 400 300" dur="10s" repeatCount="indefinite" />
+    </ellipse>
+    
+    <ellipse cx="400" cy="300" rx="160" ry="100" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" transform="rotate(120,400,300)">
+      <animateTransform attributeName="transform" type="rotate" from="120 400 300" to="480 400 300" dur="12s" repeatCount="indefinite" />
+    </ellipse>
+    
+    <!-- Electrons -->
+    <circle cx="520" cy="300" r="8" fill="rgba(100,200,255,0.9)">
+      <animateMotion path="M0,0 A120,80 0 1,1 0,-0.1 A120,80 0 1,1 0,0" dur="8s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" from="0 400 300" to="360 400 300" dur="8s" repeatCount="indefinite" />
+    </circle>
+    
+    <circle cx="400" cy="440" r="8" fill="rgba(100,200,255,0.9)">
+      <animateMotion path="M0,0 A100,140 0 1,1 0,-0.1 A100,140 0 1,1 0,0" dur="10s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" from="60 400 300" to="420 400 300" dur="10s" repeatCount="indefinite" />
+    </circle>
+    
+    <circle cx="560" cy="300" r="8" fill="rgba(100,200,255,0.9)">
+      <animateMotion path="M0,0 A160,100 0 1,1 0,-0.1 A160,100 0 1,1 0,0" dur="12s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" from="120 400 300" to="480 400 300" dur="12s" repeatCount="indefinite" />
+    </circle>
+    
+    <!-- Energy waves -->
+    <g opacity="0.7">
+      <path d="M250,300 C300,250 350,350 400,300 C450,250 500,350 550,300" fill="none" stroke="rgba(100,200,255,0.6)" stroke-width="3">
+        <animate attributeName="d" values="M250,300 C300,250 350,350 400,300 C450,250 500,350 550,300;M250,300 C300,350 350,250 400,300 C450,350 500,250 550,300;M250,300 C300,250 350,350 400,300 C450,250 500,350 550,300" dur="5s" repeatCount="indefinite" />
+      </path>
+    </g>
+    
+    <!-- Light rays -->
+    <g opacity="0.5">
+      <line x1="400" y1="300" x2="450" y2="200" stroke="rgba(255,255,255,0.8)" stroke-width="1">
+        <animate attributeName="x2" values="450;460;450" dur="2s" repeatCount="indefinite" />
+        <animate attributeName="y2" values="200;190;200" dur="2s" repeatCount="indefinite" />
+      </line>
+      <line x1="400" y1="300" x2="500" y2="250" stroke="rgba(255,255,255,0.8)" stroke-width="1">
+        <animate attributeName="x2" values="500;510;500" dur="3s" repeatCount="indefinite" />
+        <animate attributeName="y2" values="250;240;250" dur="3s" repeatCount="indefinite" />
+      </line>
+      <line x1="400" y1="300" x2="350" y2="200" stroke="rgba(255,255,255,0.8)" stroke-width="1">
+        <animate attributeName="x2" values="350;340;350" dur="2.5s" repeatCount="indefinite" />
+        <animate attributeName="y2" values="200;190;200" dur="2.5s" repeatCount="indefinite" />
+      </line>
+      <line x1="400" y1="300" x2="300" y2="250" stroke="rgba(255,255,255,0.8)" stroke-width="1">
+        <animate attributeName="x2" values="300;290;300" dur="3.5s" repeatCount="indefinite" />
+        <animate attributeName="y2" values="250;240;250" dur="3.5s" repeatCount="indefinite" />
+      </line>
+    </g>
+  </g>
+  
+  <!-- Glow effect -->
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="10" result="blur" />
+    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+  </filter>
+  
+  <g filter="url(#glow)">
+    <circle cx="400" cy="300" r="20" fill="rgba(100,200,255,0.5)">
+      <animate attributeName="r" values="20;25;20" dur="2s" repeatCount="indefinite" />
+    </circle>
+  </g>
+</svg>
